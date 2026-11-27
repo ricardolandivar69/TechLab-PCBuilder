@@ -1,0 +1,18 @@
+# TechLab PCBuilder: deployment only after GitHub Actions checks pass.
+services:
+  - type: web
+    name: techlab-pcbuilder-demo
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: PCBUILDER_VARIANT
+        value: PREMIUM

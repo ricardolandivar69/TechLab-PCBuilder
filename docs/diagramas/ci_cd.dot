@@ -1,0 +1,19 @@
+digraph CICD {
+  graph [rankdir=TB, bgcolor="white", labelloc="t", labeljust="c", pad="0.35", nodesep="0.35", ranksep="0.7", label="TechLab PCBuilder | Integracion y despliegue continuos", fontsize=19, fontname="DejaVu Sans", fontcolor="#10253e"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#315f80", fontname="DejaVu Sans", fontsize=11, penwidth=1.2];
+  edge [color="#48738b", arrowsize=.75, fontsize=10, fontname="DejaVu Sans"];
+  dev [label="Ricardo / Angel / Carlos\nfeature/*"];
+  pr [label="Pull Request\nfeature -> develop -> main"];
+  action [label="GitHub Actions\ninstalar + construir"];
+  tests [shape=diamond, label="BASIC + PREMIUM\npruebas OK?", fillcolor="#fff1d1"];
+  zip [label="Artefactos ZIP\ndescargables", fillcolor="#d9f8ef"];
+  render [label="Render\nchecksPass", fillcolor="#d9f8ef"];
+  web [label="Sitio publico\n/health/", fillcolor="#d9f8ef"];
+  fail [label="Logs de fallo\ncorregir en rama", fillcolor="#fde7e9", color="#a14653"];
+  dev -> pr -> action -> tests;
+  tests -> zip [label="SI"];
+  zip -> render [label="main aprobado"];
+  render -> web;
+  tests -> fail [label="NO", color="#bc5a63"];
+  fail -> dev [label="commit de correccion", color="#bc5a63"];
+}

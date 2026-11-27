@@ -1,0 +1,22 @@
+digraph Features {
+  graph [rankdir=TB, bgcolor="white", labelloc="t", labeljust="c", pad="0.4", nodesep="0.30", ranksep="0.65", label="TechLab PCBuilder | Modelo de caracteristicas", fontsize=19, fontname="DejaVu Sans", fontcolor="#10253e"];
+  node [shape=box, style="rounded,filled", fillcolor="#eef6fb", color="#1b5572", fontname="DejaVu Sans", fontsize=11, penwidth=1.3];
+  edge [color="#547a8e", arrowsize=.6, penwidth=1.3];
+  root [label="TechLab PCBuilder\n(una base de codigo)", fillcolor="#143451", fontcolor="white"];
+  core [label="OBLIGATORIO\nCatalogo + seleccion + total", fillcolor="#d9faf4"];
+  variant [label="VARIANTE\nPCBUILDER_VARIANT", fillcolor="#f8edce"];
+  basic [label="BASIC\nSolo funciones comunes"];
+  premium [label="PREMIUM\nFunciones opcionales activadas", fillcolor="#d9faf4"];
+  comp [label="OPCIONAL\nVerificar socket, DDR, gabinete"];
+  power [label="OPCIONAL\nEstimar potencia y fuente"];
+  pdf [label="OPCIONAL\nExportar PDF"];
+  root -> core [label="siempre"];
+  root -> variant;
+  variant -> basic;
+  variant -> premium;
+  premium -> comp;
+  premium -> power;
+  premium -> pdf;
+  {rank=same; core; variant;}
+  {rank=same; comp; power; pdf;}
+}

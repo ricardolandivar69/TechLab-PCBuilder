@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002643">
+  <meta name="description" content="TechLab PCBuilder: configura tu PC en variantes Basic y Premium.">
+  <title>TechLab PCBuilder | Configurador de computadoras</title>
+  <link rel="icon" type="image/png" sizes="256x256" href="{% static 'builder/favicon-techlab.png' %}?v=7">
+  <link rel="shortcut icon" href="{% static 'builder/favicon-techlab.ico' %}?v=7">
+  <link rel="apple-touch-icon" href="{% static 'builder/favicon-techlab.png' %}?v=7">
+  <script>
+    // Apply the saved preference before the stylesheet to avoid a flash of the wrong theme.
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('techlab-pcbuilder-theme') === 'light' ? 'light' : 'dark';
+    } catch (error) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <link rel="stylesheet" href="{% static 'builder/styles.css' %}">
+  <script src="{% static 'builder/app.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'builder:home' %}" aria-label="TechLab PCBuilder, ir al inicio">
+        <span class="brand-logo-frame"><img src="{% static 'builder/techlab-isotipo.png' %}" width="72" height="44" alt="Isotipo de TechLab"></span>
+        <span class="brand-text"><span><strong>TECH<span class="brand-lab">LAB</span></strong> <em>/ PCBuilder</em></span><small>Servicio técnico · Plataforma de ensamblaje</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación del sitio">
+        <a href="#inicio">Inicio</a>
+        <a href="#configurador">PCBuilder</a>
+        <a href="#hardware-techlab">Componentes</a>
+        <a href="#reels-techlab">Videos</a>
+        <a href="#sobre-techlab">Sobre TechLab</a>
+      </nav>
+      <div class="header-right">
+        <span class="variant-badge {% if variant == 'PREMIUM' %}variant-premium{% else %}variant-basic{% endif %}">{{ variant }}</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activar modo claro" aria-pressed="false" title="Cambiar apariencia">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-text" id="theme-text">Modo claro</span>
+        </button>
+        <a class="social-nav social-nav-icon" href="https://www.instagram.com/techlab.ec/" target="_blank" rel="noopener noreferrer" title="Instagram de TechLab.ec" aria-label="Visitar Instagram de TechLab.ec (abre una nueva pestaña)">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.6h.01"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TechLab PCBuilder <span class="foot-dot">✦</span> Ingeniería de Software · UNEMI</span>
+      <span>Prototipo académico · Precios ilustrativos, no comerciales · <a class="footer-social" href="https://www.instagram.com/techlab.ec/" target="_blank" rel="noopener noreferrer">@techlab.ec ↗</a></span>
+    </div>
+  </footer>
+</body>
+</html>
