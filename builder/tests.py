@@ -17,8 +17,8 @@ class BuilderViewsTests(SimpleTestCase):
         response = self.client.get(reverse("builder:home"))
         self.assertContains(response, "https://www.instagram.com/techlab.ec/")
         self.assertContains(response, "build-refrigeracion.png")
-        self.assertContains(response, "Armados reales")
-        self.assertContains(response, "https://www.instagram.com/techlab.ec/reels/")
+        self.assertContains(response, "Nuestros videos.")
+        self.assertContains(response, "https://www.instagram.com/p/DFvv3eFxn2J/")
         self.assertContains(response, "realbuild-play")
 
     def test_health_returns_variant(self):
