@@ -1,0 +1,11 @@
+{% extends "builder/base.html" %}
+{% block content %}
+<section class="container" style="padding: 4rem 1rem;">
+  <h1>Configuración incompatible</h1>
+  <p>Corrige estos problemas antes de exportar:</p>
+  <ul>
+    {% for issue in issues %}<li>{{ issue }}</li>{% endfor %}
+  </ul>
+  <a href="{% url 'builder:home' %}">Volver al configurador</a>
+</section>
+{% endblock %}

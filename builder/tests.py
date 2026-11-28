@@ -54,6 +54,7 @@ class BuilderViewsTests(SimpleTestCase):
         data = {**DEFAULT_SELECTION, "motherboard": "b650m"}
         response = self.client.post(reverse("builder:quote_pdf"), data)
         self.assertEqual(response.status_code, 422)
+        self.assertContains(response, "Socket incompatible", status_code=422)
 
     @override_settings(PRODUCT_VARIANT="PREMIUM", PRODUCT_FEATURES=PREMIUM_FEATURES)
     def test_premium_shows_compatibility(self):

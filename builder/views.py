@@ -45,7 +45,12 @@ def quote_pdf(request):
         return HttpResponse("Seleccion incompleta o invalida.", status=400)
     summary = calculate_build(form.cleaned_data, premium=settings.PRODUCT_FEATURES["compatibility_check"])
     if not summary["compatible"]:
-        return HttpResponse("Corrija las incompatibilidades antes de exportar.", status=422)
+        return render(
+            request,
+            "builder/pdf_incompatible.html",
+            {"issues": summary["issues"], "variant": settings.PRODUCT_VARIANT},
+            status=422,
+        )
     result = render_quote_pdf(summary)
     response = HttpResponse(result, content_type="application/pdf")
     response["Content-Disposition"] = 'attachment; filename="TechLab_PCBuilder_Cotizacion.pdf"'
