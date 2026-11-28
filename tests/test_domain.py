@@ -5,6 +5,23 @@ from product_config import get_features
 
 
 class DomainTests(unittest.TestCase):
+    def test_componentes_agregados_por_angel(self):
+        from builder.catalog import get_product
+        gpu = get_product("gpu", "rtx_4070_super")
+        ssd = get_product("storage", "nvme_4tb")
+        self.assertEqual(gpu["watts"], 220)
+        self.assertEqual(gpu["price"], 620)
+        self.assertEqual(ssd["price"], 250)
+
+    def test_componentes_de_angel_en_ambas_variantes(self):
+        selection = {**DEFAULT_SELECTION, "gpu": "rtx_4070_super", "storage": "nvme_4tb"}
+        for premium in (False, True):
+            with self.subTest(premium=premium):
+                result = calculate_build(selection, premium=premium)
+                self.assertTrue(result["compatible"])
+                self.assertEqual(result["total"], 1274)
+                self.assertEqual(result["expected_watts"], 365)
+
     def test_basic_valid_build_and_total(self):
         result = calculate_build(DEFAULT_SELECTION)
         self.assertTrue(result["compatible"])
