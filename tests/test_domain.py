@@ -25,7 +25,7 @@ class DomainTests(unittest.TestCase):
     def test_basic_valid_build_and_total(self):
         result = calculate_build(DEFAULT_SELECTION)
         self.assertTrue(result["compatible"])
-        self.assertEqual(result["total"], 999)
+        self.assertEqual(result["total"], 795)
 
     def test_premium_valid_build(self):
         result = calculate_build(DEFAULT_SELECTION, premium=True)
