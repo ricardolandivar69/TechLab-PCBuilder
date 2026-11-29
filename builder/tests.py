@@ -17,8 +17,8 @@ class BuilderViewsTests(SimpleTestCase):
         response = self.client.get(reverse("builder:home"))
         self.assertContains(response, "https://www.instagram.com/techlab.ec/")
         self.assertContains(response, "build-refrigeracion.png")
-        self.assertContains(response, "Armados reales")
-        self.assertContains(response, "https://www.instagram.com/techlab.ec/reels/")
+        self.assertContains(response, "Nuestros videos.")
+        self.assertContains(response, "https://www.instagram.com/p/DFvv3eFxn2J/")
         self.assertContains(response, "realbuild-play")
 
     def test_health_returns_variant(self):
@@ -54,6 +54,7 @@ class BuilderViewsTests(SimpleTestCase):
         data = {**DEFAULT_SELECTION, "motherboard": "b650m"}
         response = self.client.post(reverse("builder:quote_pdf"), data)
         self.assertEqual(response.status_code, 422)
+        self.assertContains(response, "Socket incompatible", status_code=422)
 
     @override_settings(PRODUCT_VARIANT="PREMIUM", PRODUCT_FEATURES=PREMIUM_FEATURES)
     def test_premium_shows_compatibility(self):

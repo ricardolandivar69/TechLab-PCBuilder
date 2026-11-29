@@ -43,11 +43,13 @@ CATALOG = {
         {"id": "rtx_4060_aorus", "name": "Gigabyte AORUS RTX 4060 ELITE 8 GB", "price": 380, "watts": 115},
         {"id": "rtx_3070ti_evga", "name": "EVGA GeForce RTX 3070 Ti 8 GB", "price": 390, "watts": 290},
         {"id": "rtx_4070", "name": "NVIDIA GeForce RTX 4070", "price": 530, "watts": 200},
+        {"id": "rtx_4070_super", "name": "NVIDIA GeForce RTX 4070 SUPER", "price": 620, "watts": 220},
     ],
     "storage": [
         {"id": "sata_512", "name": "SSD SATA 512 GB", "price": 44},
         {"id": "nvme_1tb", "name": "SSD NVMe 1 TB", "price": 76},
         {"id": "nvme_2tb", "name": "SSD NVMe 2 TB", "price": 129},
+        {"id": "nvme_4tb", "name": "SSD NVMe 4 TB", "price": 250},
     ],
     "psu": [
         {"id": "psu_450", "name": "Fuente 450 W 80 Plus Bronze", "price": 48, "capacity": 450},
